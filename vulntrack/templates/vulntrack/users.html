@@ -1,0 +1,6 @@
+{% extends 'vulntrack/base.html' %}
+{% block title %}Users · VulnTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACCESS</p><h1>Users</h1><p class="subheading">Active accounts available for vulnerability assignment.</p></div>{% if perms.auth.add_user %}<a class="button button-primary" href="{% url 'admin:auth_user_add' %}">＋ Add user</a>{% endif %}</div>
+<section class="panel">{% if users %}<div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Assigned findings</th></tr></thead><tbody>{% for user in users %}<tr><td><strong>{{ user.get_full_name|default:user.username }}</strong><small class="cell-subtitle">@{{ user.username }}</small></td><td>{{ user.email|default:"—" }}</td><td>{% if user.is_superuser %}<span class="badge role-admin">Administrator</span>{% elif user.is_staff %}<span class="badge role-admin">Staff</span>{% else %}<span class="badge role-user">Analyst</span>{% endif %}</td><td>{{ user.assigned_count }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">♙</span><strong>No active users</strong><p>Add users to enable assignment and collaboration.</p><a class="button button-primary" href="{% url 'admin:auth_user_add' %}">Create first user</a></div>{% endif %}</section>
+{% endblock %}

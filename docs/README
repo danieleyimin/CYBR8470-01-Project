@@ -24,3 +24,11 @@ Mockup: ![UI Mockup](./mockup.jpg)
 C4 Level 1 (Context): ![C4 Context Diagram](./c4-context.jpg)
 C4 Level 2 (Container): ![C4 Container Diagram](./c4-container.jpg)
 C4 Level 3 (Component): ![C4 Component Diagram](./c4-component.jpg)
+
+## MVP Implementation Notes
+
+The prototype now implements the asset and vulnerability workflows, dashboard, search/filtering, status/assignment actions, compliance summary, and on-demand CSV report. CVSS scores are validated from 0 to 10 and categorized automatically. Asset and vulnerability access is authenticated and permission-checked; the application uses Django ORM queries for search and filters.
+
+The application includes Security Analyst and Vulnerability Manager groups (`manage.py setup_roles`) plus Django staff/superuser administration. Production execution uses environment-provided secrets, PostgreSQL, Gunicorn, WhiteNoise, CSRF protection, secure-cookie/HTTPS settings, and a GitHub Actions test workflow.
+
+This MVP does not yet integrate an external CVE intelligence source or scanner, keep immutable report snapshots/audit history, provide asset editing/deletion or department-level row isolation, or offer self-service accounts, password recovery, MFA, or built-in login throttling. See the root README for setup and deployment steps.

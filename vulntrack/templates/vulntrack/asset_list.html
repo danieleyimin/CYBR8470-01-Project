@@ -1,0 +1,13 @@
+{% extends 'vulntrack/base.html' %}
+{% block title %}Assets · VulnTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">INVENTORY</p><h1>Assets</h1><p class="subheading">A complete view of registered infrastructure and its exposure.</p></div>{% if perms.vulntrack.add_asset %}<a class="button button-primary" href="{% url 'asset_create' %}">＋ Add asset</a>{% endif %}</div>
+<section class="panel">
+  <form class="filter-bar asset-filter" method="get"><label class="filter-search"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search hostname, IP, OS or department"></label><button class="button button-secondary" type="submit">Search</button>{% if query %}<a class="clear-link" href="{% url 'assets' %}">Clear</a>{% endif %}</form>
+  {% if assets %}
+  <div class="table-wrap"><table><thead><tr><th>Hostname</th><th>IP address</th><th>Operating system</th><th>Department</th>{% if perms.vulntrack.view_vulnerability %}<th>Findings</th>{% endif %}<th>Added</th><th></th></tr></thead><tbody>
+  {% for asset in assets %}<tr><td><a class="table-link" href="{% url 'asset_detail' asset.pk %}">{{ asset.hostname }}</a></td><td>{{ asset.ip_address }}</td><td>{{ asset.os_version }}</td><td>{{ asset.department }}</td>{% if perms.vulntrack.view_vulnerability %}<td><span class="count-pill">{{ asset.vulnerability_count }}</span></td>{% endif %}<td>{{ asset.created_at|date:"M j, Y" }}</td><td>{% if perms.vulntrack.add_vulnerability %}<a class="button button-small button-plain" href="{% url 'vulnerability_create' %}?asset={{ asset.pk }}">Add CVE</a>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><span class="empty-icon">▣</span><strong>{% if query %}No matching assets{% else %}No assets registered{% endif %}</strong><p>{% if query %}Try a different search term.{% else %}Add a hardware or software asset to begin your inventory.{% endif %}</p>{% if perms.vulntrack.add_asset and not query %}<a class="button button-primary" href="{% url 'asset_create' %}">Add asset</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

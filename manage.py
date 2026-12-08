@@ -4,9 +4,15 @@ import os
 import sys
 
 
+def add_default_runserver_address(argv):
+    if len(argv) == 2 and argv[1] == 'runserver':
+        argv.append('127.0.0.1:8080')
+
+
 def main():
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'vulntrack.settings')
+    add_default_runserver_address(sys.argv)
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

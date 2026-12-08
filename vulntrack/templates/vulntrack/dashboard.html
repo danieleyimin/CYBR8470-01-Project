@@ -1,0 +1,30 @@
+{% extends 'vulntrack/base.html' %}
+{% block title %}Dashboard · VulnTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Security dashboard</h1><p class="subheading">Your organization’s asset health and vulnerability exposure.</p></div>
+  {% if perms.vulntrack.add_asset %}<a class="button button-primary" href="{% url 'asset_create' %}">＋ Add asset</a>{% endif %}
+</div>
+<section class="stat-grid" aria-label="Security summary">
+  <article class="stat-card"><span class="stat-label">Total assets</span><strong>{{ asset_count }}</strong><a href="{% url 'assets' %}">View inventory →</a></article>
+  <article class="stat-card"><span class="stat-label">Vulnerabilities</span><strong>{{ vulnerability_count }}</strong><a href="{% url 'vulnerabilities' %}">Review all →</a></article>
+  <article class="stat-card"><span class="stat-label">Open findings</span><strong>{{ open_count }}</strong><span class="stat-note">Awaiting action</span></article>
+  <article class="stat-card stat-danger"><span class="stat-label">Critical risk</span><strong>{{ critical_count }}</strong><a href="{% url 'vulnerabilities' %}?risk=CRIT">Prioritize now →</a></article>
+</section>
+<div class="section-grid">
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Recent vulnerabilities</h2><p>Latest findings across your inventory</p></div><a class="text-link" href="{% url 'vulnerabilities' %}">View all →</a></div>
+    {% if recent_vulnerabilities %}
+    <div class="table-wrap"><table><thead><tr><th>CVE ID</th><th>Asset</th><th>Risk</th><th>Status</th></tr></thead><tbody>
+      {% for item in recent_vulnerabilities %}<tr><td><a href="{% url 'vulnerability_detail' item.pk %}" class="table-link">{{ item.cve_id }}</a></td><td><a href="{% url 'asset_detail' item.asset.pk %}" class="table-link">{{ item.asset.hostname }}</a></td><td><span class="badge risk-{{ item.risk_level|lower }}">{{ item.get_risk_level_display }}</span></td><td><span class="badge status-{{ item.status|lower }}">{{ item.get_status_display }}</span></td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty-state"><span class="empty-icon">◈</span><strong>No vulnerabilities recorded</strong><p>Add a finding to start tracking exposure.</p>{% if perms.vulntrack.add_vulnerability %}<a class="button button-secondary" href="{% url 'vulnerability_create' %}">Add vulnerability</a>{% endif %}</div>{% endif %}
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Recently added assets</h2><p>Latest devices in your inventory</p></div><a class="text-link" href="{% url 'assets' %}">Inventory →</a></div>
+    {% if recent_assets %}
+    <div class="asset-feed">{% for asset in recent_assets %}<a class="asset-feed-item" href="{% url 'asset_detail' asset.pk %}"><span class="asset-avatar">{{ asset.hostname|first|upper }}</span><span><strong>{{ asset.hostname }}</strong><small>{{ asset.ip_address }} · {{ asset.department }}</small></span><span class="feed-arrow">→</span></a>{% endfor %}</div>
+    {% else %}<div class="empty-state"><span class="empty-icon">▣</span><strong>Your inventory is empty</strong><p>Register your first hardware or software asset.</p>{% if perms.vulntrack.add_asset %}<a class="button button-secondary" href="{% url 'asset_create' %}">Add an asset</a>{% endif %}</div>{% endif %}
+  </section>
+</div>
+{% endblock %}

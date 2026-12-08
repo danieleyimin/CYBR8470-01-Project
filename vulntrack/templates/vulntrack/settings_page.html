@@ -1,0 +1,6 @@
+{% extends 'vulntrack/base.html' %}
+{% block title %}Settings · VulnTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Settings</h1><p class="subheading">Application and user administration.</p></div></div>
+<section class="panel settings-card"><div class="settings-icon">⚙</div><div><h2>Administration</h2><p>Manage accounts and project configuration through Django’s protected administration site.</p><a class="button button-primary" href="{% url 'admin:index' %}">Open admin console →</a></div></section>
+{% endblock %}
