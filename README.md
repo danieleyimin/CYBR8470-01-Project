@@ -22,7 +22,7 @@ Unauthenticated requests are redirected to sign-in; authenticated users lacking 
 
 ## Run locally
 
-Requires Python 3.11 and the dependencies in `requirements.txt`.
+Requires Python 3.11 and the dependencies in `requirements.txt`. On Windows, use the `py -3.11` launcher shown below; an unqualified `python` may select another installed version.
 
 ```powershell
 py -3.11 -m pip install -r requirements.txt
@@ -30,11 +30,12 @@ $env:DJANGO_DEBUG = "true"
 $env:DJANGO_SECRET_KEY = py -3.11 -c "import secrets; print(secrets.token_urlsafe(64))"
 py -3.11 manage.py migrate
 py -3.11 manage.py setup_roles
+py -3.11 manage.py seed_demo_data
 py -3.11 manage.py createsuperuser
 py -3.11 manage.py runserver
 ```
 
-The bare `runserver` command binds to `127.0.0.1:8080`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in with the superuser. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
+`seed_demo_data` is optional and repeatable; it adds sample assets with a `demo-` prefix and sample CVE findings without overwriting conflicting records. The bare `runserver` command binds to `127.0.0.1:8080`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in with the superuser. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
 
 ## Run with Docker Compose
 

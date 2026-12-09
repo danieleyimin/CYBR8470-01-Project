@@ -29,7 +29,10 @@ DEBUG = env_bool('DJANGO_DEBUG', False)
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 if not SECRET_KEY:
     if not DEBUG:
-        raise ImproperlyConfigured('DJANGO_SECRET_KEY must be configured when DEBUG is false.')
+        raise ImproperlyConfigured(
+            'Set DJANGO_SECRET_KEY when DEBUG is false. '
+            'For local development, set DJANGO_DEBUG=true and a local secret key.'
+        )
     SECRET_KEY = 'dev-only-insecure-key-do-not-use-in-production'
 
 ALLOWED_HOSTS = [

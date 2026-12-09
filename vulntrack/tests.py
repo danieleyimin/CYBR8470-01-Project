@@ -3,6 +3,7 @@ from io import StringIO
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.test import Client, SimpleTestCase, TestCase
 from django.urls import reverse
 
@@ -406,3 +407,34 @@ class RunserverDefaultsTests(SimpleTestCase):
         add_default_runserver_address(argv)
 
         self.assertEqual(argv, ['manage.py', 'runserver', '127.0.0.1:8081'])
+
+
+class DemoDataCommandTests(TestCase):
+    def test_seed_command_is_idempotent_and_assigns_risk_from_cvss(self):
+        call_command('seed_demo_data', stdout=StringIO())
+        call_command('seed_demo_data', stdout=StringIO())
+
+        self.assertEqual(Asset.objects.count(), 3)
+        self.assertEqual(Vulnerability.objects.count(), 4)
+        self.assertEqual(
+            Vulnerability.objects.get(cve_id='CVE-2021-44228').risk_level,
+            'CRIT',
+        )
+        self.assertEqual(
+            Vulnerability.objects.get(cve_id='CVE-2023-4863').risk_level,
+            'HIGH',
+        )
+
+    def test_seed_command_refuses_to_change_conflicting_assets(self):
+        Asset.objects.create(
+            hostname='demo-web-01',
+            ip_address='192.168.10.99',
+            os_version='Custom OS',
+            department='Security',
+        )
+
+        with self.assertRaises(CommandError):
+            call_command('seed_demo_data', stdout=StringIO())
+
+        self.assertEqual(Asset.objects.count(), 1)
+        self.assertEqual(Vulnerability.objects.count(), 0)
