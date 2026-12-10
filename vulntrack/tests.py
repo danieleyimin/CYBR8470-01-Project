@@ -217,6 +217,23 @@ class NavigationTests(AuthenticatedAppTestCase):
             with self.subTest(route=route_name):
                 response = self.client.get(reverse(route_name))
                 self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'data-theme-toggle')
+
+    def test_theme_toggle_is_available_on_login_and_admin_user_creation(self):
+        login_response = self.client.get(reverse('login'))
+        self.assertContains(login_response, 'data-theme-toggle')
+
+        admin_user = get_user_model().objects.create_superuser(
+            username='theme-admin',
+            email='theme-admin@example.com',
+            password='test-password-123',
+        )
+        self.client.force_login(admin_user)
+        admin_response = self.client.get(reverse('admin:auth_user_add'))
+
+        self.assertEqual(admin_response.status_code, 200)
+        self.assertContains(admin_response, 'data-theme-toggle')
+        self.assertContains(admin_response, 'vulntrack/admin.css')
 
     def test_csv_report_includes_header(self):
         response = self.client.get(reverse('report_csv'))

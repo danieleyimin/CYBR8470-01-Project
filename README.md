@@ -2,6 +2,10 @@
 
 VulnTrack is a Django MVP for maintaining an asset inventory and associating CVE findings with CVSS-based risk levels. Its pages follow the supplied [UI mockup](docs/mockup.jpg) and connect inventory, vulnerability management, reporting, and compliance views.
 
+## Hosted app
+
+The deployed app is available at [https://vulntrack-212323781011.us-central1.run.app/login/](https://vulntrack-212323781011.us-central1.run.app/login/). Access requires an account created and assigned by an administrator; sign-in is not public.
+
 ## MVP features
 
 - Register assets with a unique hostname, IP address, OS version, and department.

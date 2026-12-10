@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}VulnTrack Enterprise{% endblock %}</title>
+  <script src="{% static 'vulntrack/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'vulntrack/app.css' %}">
 </head>
 <body>
@@ -31,6 +32,7 @@
         <span aria-hidden="true">⌕</span>
         <input type="search" name="q" placeholder="Search assets or CVEs" aria-label="Search assets or CVEs">
       </form>{% endif %}
+      {% include "vulntrack/theme_toggle.html" %}
     </header>
     <div class="content">
       {% if messages %}

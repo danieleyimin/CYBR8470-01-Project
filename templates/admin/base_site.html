@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | VulnTrack Enterprise{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'vulntrack/app.css' %}">
+  <link rel="stylesheet" href="{% static 'vulntrack/admin.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'vulntrack/theme.js' %}"></script>
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name" class="vulntrack-admin-brand">
+    <a href="{% url 'admin:index' %}"><span class="brand-mark">V</span> VulnTrack<span class="brand-light"> Enterprise</span></a>
+  </div>
+{% endblock %}
+
+{% block nav-global %}
+  {% include "vulntrack/theme_toggle.html" %}
+{% endblock %}

@@ -5,9 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · VulnTrack</title>
+  <script src="{% static 'vulntrack/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'vulntrack/app.css' %}">
 </head>
 <body class="auth-page">
+  {% include "vulntrack/theme_toggle.html" %}
   <main class="auth-card">
     <a class="auth-brand" href="{% url 'login' %}"><span class="brand-mark">V</span>VulnTrack Enterprise</a>
     <p class="eyebrow">SECURE WORKSPACE</p>

@@ -1,0 +1,241 @@
+body {
+  background: var(--admin-page);
+  color: var(--admin-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+:root {
+  --admin-page: #f5f7fa;
+  --admin-panel: #fff;
+  --admin-text: #1c2532;
+  --admin-muted: #758196;
+  --admin-line: #e7ebf1;
+  --admin-input: #fff;
+}
+
+:root[data-theme="dark"] {
+  --admin-page: #111827;
+  --admin-panel: #1d293b;
+  --admin-text: #e4eaf3;
+  --admin-muted: #a4b0c2;
+  --admin-line: #354257;
+  --admin-input: #141f30;
+}
+
+#header {
+  align-items: center;
+  background: #101a2b;
+  color: #c7cfdd;
+  padding: 14px 28px;
+}
+
+#branding {
+  display: flex;
+  align-items: center;
+}
+
+#site-name {
+  margin: 0;
+  font: 700 15px Manrope, sans-serif;
+}
+
+#site-name a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+}
+
+.vulntrack-admin-brand .brand-mark {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #316bf4;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 800;
+}
+
+.vulntrack-admin-brand .brand-light {
+  color: #aab6c9;
+  font-weight: 500;
+  margin-left: -9px;
+}
+
+#user-tools {
+  color: #c7cfdd;
+  font: 500 11px "DM Sans", sans-serif;
+}
+
+#user-tools a {
+  color: #fff;
+}
+
+#content {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 38px;
+}
+
+div.breadcrumbs {
+  background: var(--admin-panel);
+  border-bottom: 1px solid var(--admin-line);
+  color: var(--admin-muted);
+  padding: 12px 38px;
+}
+
+div.breadcrumbs a {
+  color: #6f8fe8;
+}
+
+#content h1 {
+  color: var(--admin-text);
+  font: 700 25px Manrope, sans-serif;
+  letter-spacing: -.7px;
+}
+
+.module,
+.inline-group,
+.submit-row {
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-line);
+  border-radius: 9px;
+  box-shadow: 0 2px 7px #17203308;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: #101a2b;
+  color: #fff;
+  font: 600 12px "DM Sans", sans-serif;
+  padding: 12px 16px;
+}
+
+.module table th,
+.module table td,
+.form-row,
+.aligned label {
+  color: var(--admin-text);
+}
+
+.module table th,
+.module table td,
+.form-row {
+  border-color: var(--admin-line);
+}
+
+.help,
+p.help,
+form .help,
+div.help {
+  color: var(--admin-muted);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background: var(--admin-input);
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  color: var(--admin-text);
+  padding: 7px 9px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #7294f6;
+  outline: 2px solid #356cf626;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+a.button,
+.submit-row input {
+  background: #fff;
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  color: #364256;
+  font: 600 11px "DM Sans", sans-serif;
+  padding: 9px 13px;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+  background: #356cf6;
+  border-color: #356cf6;
+  color: #fff;
+}
+
+.object-tools a {
+  background: #356cf6;
+  border-radius: 6px;
+}
+
+ul.messagelist li {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #content,
+:root[data-theme="dark"] #content-main,
+:root[data-theme="dark"] #content-related {
+  background: var(--admin-page);
+  color: var(--admin-text);
+}
+
+:root[data-theme="dark"] .module,
+:root[data-theme="dark"] .inline-group,
+:root[data-theme="dark"] .submit-row,
+:root[data-theme="dark"] div.breadcrumbs {
+  background: var(--admin-panel);
+  color: var(--admin-text);
+}
+
+:root[data-theme="dark"] .module h2,
+:root[data-theme="dark"] .module caption,
+:root[data-theme="dark"] .inline-group h2 {
+  background: #26354b;
+}
+
+:root[data-theme="dark"] .button,
+:root[data-theme="dark"] input[type="submit"],
+:root[data-theme="dark"] input[type="button"],
+:root[data-theme="dark"] input[type="reset"],
+:root[data-theme="dark"] a.button,
+:root[data-theme="dark"] .submit-row input {
+  background: #26354b;
+  color: var(--admin-text);
+}
+
+:root[data-theme="dark"] .button.default,
+:root[data-theme="dark"] input[type="submit"].default,
+:root[data-theme="dark"] .submit-row input.default,
+:root[data-theme="dark"] .object-tools a {
+  background: #356cf6;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  #header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  #content {
+    padding: 22px 14px;
+  }
+
+  div.breadcrumbs {
+    padding: 11px 16px;
+  }
+}
