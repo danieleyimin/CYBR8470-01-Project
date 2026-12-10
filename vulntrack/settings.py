@@ -100,7 +100,20 @@ WSGI_APPLICATION = 'vulntrack.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
-if os.environ.get('DB_HOST'):
+import dj_database_url
+
+# 1. Check if DATABASE_URL is set (this is the connection string we added to Cloud Run)
+if os.environ.get('DATABASE_URL'):
+    DATABASES = {
+        'default': dj_database_url.config(
+            env='DATABASE_URL',
+            conn_max_age=600,
+            ssl_require=False
+        )
+    }
+
+# 2. Previous fallback PostgreSQL configuration (in case you use DB_HOST elsewhere)
+elif os.environ.get('DB_HOST'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -111,6 +124,8 @@ if os.environ.get('DB_HOST'):
             'PORT': os.environ.get('DB_PORT', '5432'),
         }
     }
+
+# 3. Local Development Default (SQLite database)
 else:
     DATABASES = {
         'default': {
@@ -118,6 +133,7 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
+
 
 
 # Password validation
