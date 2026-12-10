@@ -35,7 +35,7 @@ py -3.11 manage.py createsuperuser
 py -3.11 manage.py runserver
 ```
 
-`seed_demo_data` is optional and repeatable; it adds sample assets with a `demo-` prefix and sample CVE findings without overwriting conflicting records. The bare `runserver` command binds to `127.0.0.1:8080`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in with the superuser. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
+`seed_demo_data` is optional and repeatable; it adds sample assets with a `demo-` prefix and sample CVE findings without overwriting conflicting records. Open http://127.0.0.1:8080 and sign in with the superuser you created. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
 
 ## Run with Docker Compose
 
