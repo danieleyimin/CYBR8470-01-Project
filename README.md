@@ -29,6 +29,7 @@ Unauthenticated requests are redirected to sign-in; authenticated users lacking 
 Requires Python 3.11 and the dependencies in `requirements.txt`. On Windows, use the `py -3.11` launcher shown below; an unqualified `python` may select another installed version.
 
 ```powershell
+py -3.11 -m pip install --upgrade pip
 py -3.11 -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = "true"
 $env:DJANGO_SECRET_KEY = py -3.11 -c "import secrets; print(secrets.token_urlsafe(64))"
