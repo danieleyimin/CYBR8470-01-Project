@@ -28,7 +28,11 @@ Unauthenticated requests are redirected to sign-in; authenticated users lacking 
 
 Requires Python 3.11 and the dependencies in `requirements.txt`. On Windows, use the `py -3.11` launcher shown below; an unqualified `python` may select another installed version.
 
+To run a local copy, clone the repository and enter its folder first. This creates a separate development environment; it does not connect to the hosted app or its database.
+
 ```powershell
+git clone https://github.com/danieleyimin/CYBR8470-01-Project.git
+Set-Location CYBR8470-01-Project
 py -3.11 -m pip install --upgrade pip
 py -3.11 -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = "true"
@@ -40,7 +44,7 @@ py -3.11 manage.py createsuperuser
 py -3.11 manage.py runserver
 ```
 
-`seed_demo_data` is optional and repeatable; it adds sample assets with a `demo-` prefix and sample CVE findings without overwriting conflicting records. Open http://127.0.0.1:8080 and sign in with the superuser you created. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
+`seed_demo_data` is optional and repeatable; it adds sample assets with a `demo-` prefix and sample CVE findings without overwriting conflicting records. Open http://127.0.0.1:8080 and sign in with the superuser you created. Pass an explicit address such as `127.0.0.1:8081` to use another port. The local configuration uses SQLite, separate from the hosted database. For real deployments, set a randomly generated `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and explicit `DJANGO_ALLOWED_HOSTS`; do not use the example development key.
 
 ## Run with Docker Compose
 
